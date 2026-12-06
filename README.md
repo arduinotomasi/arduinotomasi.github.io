@@ -2,8 +2,6 @@ A Github Pages template for academic websites. This was forked (then detached) b
 
 I think I've got things running smoothly and fixed some major bugs, but feel free to file issues or make pull requests if you want to improve the generic template / theme.
 
-### Note: if you are using this repo and now get a notification about a security vulnerability, delete the Gemfile.lock file. 
-
 # Instructions
 
 1. Register a GitHub account if you don't have one and confirm your e-mail (required!)
@@ -20,8 +18,10 @@ See more info at https://academicpages.github.io/
 
 1. Clone the repository and made updates as detailed above
 1. Make sure you have ruby-dev, bundler, and nodejs installed: `sudo apt install ruby-dev ruby-bundler nodejs`
-1. Run `bundle clean` to clean up the directory (no need to run `--force`)
-1. Run `bundle install` to install ruby dependencies. If you get errors, delete Gemfile.lock and try again.
+1. Run `npm ci` to install JavaScript dependencies from `package-lock.json`, then `npm run build:js` to build the site's JavaScript.
+1. Run `bundle install` to install Ruby dependencies.
+1. Run `bundle exec jekyll doctor` to check configuration and conflicting output URLs. Keep `Gemfile.lock` committed so local and CI builds use the same dependencies.
+1. Run `JEKYLL_ENV=production bundle exec jekyll build` to verify the production build.
 1. Run `bundle exec jekyll liveserve` to generate the HTML and serve it from `localhost:4000` the local server will automatically rebuild and refresh the pages on change.
 
 # Changelog -- bugfixes and enhancements
