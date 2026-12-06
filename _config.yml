@@ -132,6 +132,7 @@ exclude:
   - CHANGELOG
   - Capfile
   - Gemfile
+  - Gemfile.lock
   - Gruntfile.js
   - LICENSE
   - README
@@ -144,6 +145,11 @@ exclude:
   - log
   - node_modules
   - package.json
+  - package-lock.json
+  # Legacy copies conflict with the canonical _pages and _posts output paths.
+  - pages
+  - posts
+  - _pages/teaching.md
   - tmp
   - vendor
 keep_files:
